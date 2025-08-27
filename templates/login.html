@@ -1,0 +1,104 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B2B Platform — Login</title>
+  <link rel="stylesheet" href="{% static 'css/login.css' %}?v=6">
+  <script defer src="{% static 'js/login.js' %}?v=5"></script>
+</head>
+<body>
+  <!-- Hidden SVG sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-cup" viewBox="0 0 64 64">
+      <rect x="10" y="8" width="44" height="8" rx="2"/>
+      <path d="M16 16 L48 16 L44 56 L20 56 Z"/>
+      <rect x="18" y="30" width="28" height="12" rx="4"/>
+    </symbol>
+    <symbol id="icon-bag" viewBox="0 0 64 64">
+      <path d="M16 22 H48 L52 56 H12 Z"/>
+      <rect x="16" y="20" width="32" height="4" rx="1"/>
+      <path d="M24 22 C24 16 30 14 32 14 C34 14 40 16 40 22"
+            fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-box" viewBox="0 0 64 64">
+      <rect x="14" y="26" width="36" height="22" rx="3"/>
+      <path d="M12 26 H52 L48 18 H16 Z"/>
+    </symbol>
+    <symbol id="icon-bowl" viewBox="0 0 64 64">
+      <rect x="12" y="18" width="40" height="6" rx="3"/>
+      <path d="M12 22 H52 C50 38 42 52 32 52 C22 52 14 38 12 22 Z"/>
+    </symbol>
+    <symbol id="icon-tray" viewBox="0 0 64 64">
+      <path d="M16 28 H48 L44 46 H20 Z"/>
+      <rect x="18" y="26" width="28" height="2"/>
+    </symbol>
+    <symbol id="icon-tub" viewBox="0 0 64 64">
+      <rect x="14" y="20" width="36" height="6" rx="3"/>
+      <rect x="16" y="26" width="32" height="22" rx="4"/>
+    </symbol>
+  </svg>
+
+  <!-- Top bar with logo + language switch -->
+  <header class="topbar">
+    <img src="{% static 'images/bbp.png' %}" alt="BBP logo" class="brand-logo">
+    <nav class="lang-switch" aria-label="Language">
+      <button class="lang-btn" data-lang="el" type="button">EL</button>
+      <button class="lang-btn active" data-lang="en" type="button">EN</button>
+    </nav>
+  </header>
+
+  <!-- Background particles -->
+  <div id="floaters" class="floaters" aria-hidden="true"></div>
+
+  <!-- Login card -->
+  <main class="hero">
+    <div id="hero-region" class="card" role="region" aria-label="Login panel">
+      <h1 id="hero-title">Sign in to your B2B account</h1>
+      <p id="hero-subtitle">Access orders, invoices, and delivery tracking.</p>
+
+      <form method="post" action="{% url 'login' %}" class="form" novalidate>
+        {% csrf_token %}
+        {% if redirect_field_value %}
+          <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">
+        {% endif %}
+
+        <!-- USERNAME -->
+        <div class="field">
+          <label for="id_username"><span id="label-username">Username</span></label>
+          <input id="id_username" name="username" type="text" autocomplete="username" required
+                 placeholder="your username"
+                 value="{{ form.username.value|default_if_none:'' }}">
+          {% if form.username.errors %}
+            <p class="error" aria-live="polite">{{ form.username.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="field">
+          <label for="id_password"><span id="label-password">Password</span></label>
+          <input id="id_password" name="password" type="password" autocomplete="current-password" required
+                 placeholder="••••••••">
+          {% if form.password.errors %}
+            <p class="error" aria-live="polite">{{ form.password.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Forgot password -->
+        <div class="row" style="justify-content:flex-end">
+          <a class="link" id="link-forgot" href="{% url 'password_reset' %}">Forgot password?</a>
+        </div>
+
+        {% if form.non_field_errors %}
+          <p class="error" aria-live="polite">{{ form.non_field_errors.0 }}</p>
+        {% endif %}
+
+        <button class="btn" id="btn-submit" type="submit">
+          <span id="btn-text">Sign in</span>
+        </button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

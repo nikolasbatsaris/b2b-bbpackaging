@@ -1,0 +1,113 @@
+:root{
+  /* Orange on black (your custom hues) */
+  --bg-1:#0b0f14; --bg-2:#0a0a0a;
+  --glow-1:rgba(251,146,60,.20); --glow-2:rgba(245,158,11,.16);
+  --fg:#f3f4f6; --muted:#9ca3af;
+
+  /* Button brand */
+  --brand:#f5690b; --brand-press:#d97706;
+
+  /* Particle colors (you had them mostly orange) */
+  --accent-1:#f5690b; --accent-2:#f5690b; --accent-3:#f5690b; --accent-4:#fde047;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html,body{
+  height:100%; margin:0; color:var(--fg);
+  background:
+    radial-gradient(900px 500px at 15% 18%, var(--glow-1) 0%, transparent 62%),
+    radial-gradient(1100px 600px at 85% 78%, var(--glow-2) 0%, transparent 68%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans";
+  overflow-x:hidden;
+}
+
+/* Language switch */
+.lang-switch{
+  position: fixed; top: 16px; right: 16px; z-index: 3;
+  display: flex; gap: 8px;
+}
+.lang-btn{
+  padding: 8px 10px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.15);
+  background: rgba(255,255,255,.06);
+  color: var(--fg);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.lang-btn:hover{ background: rgba(255,255,255,.10); }
+.lang-btn.active{
+  background: var(--brand);
+  color: #1a1202;
+  border-color: rgba(0,0,0,.2);
+}
+.lang-btn:focus-visible{ outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Background particles */
+.floaters{
+  position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+  contain:layout paint;
+}
+.floater{
+  position:absolute !important; left:0; top:0;
+  transform:translate(var(--x,0), var(--y,0));
+  opacity:var(--o,.30);
+  color:var(--c,var(--accent-1));
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));
+  transition: transform var(--move-d,16s) ease-in-out, color 3s linear;
+  will-change: transform;
+}
+.floater .w{
+  width:var(--size,32px); height:var(--size,32px); display:block;
+  animation: floatY var(--bob-d,10s) ease-in-out infinite alternate;
+}
+.floater .i{
+  width:100%; height:100%; display:block;
+  animation: driftX var(--drift-d,12s) ease-in-out infinite alternate;
+}
+.floater svg{
+  width:100%; height:100%; display:block; fill:currentColor;
+  animation: spin var(--spin-d,32s) linear infinite;
+  transform-origin:50% 60%;
+}
+
+@keyframes floatY { to { transform: translateY(-8px); } }
+@keyframes driftX { to { transform: translateX(10px); } }
+@keyframes spin   { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce){
+  .floater, .floater .w, .floater .i, .floater svg{
+    animation:none !important; transition:none !important;
+  }
+}
+
+/* Foreground hero */
+.hero{
+  min-height:100vh; display:grid; place-items:center; padding:32px;
+  position:relative; z-index:2;
+}
+.card{
+  position:relative; z-index:2;
+  max-width:720px; width:min(92vw,720px);
+  padding:clamp(20px,4vw,40px);
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:24px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+  text-align:center;
+}
+.card h1{ margin:0 0 8px; font-size:clamp(28px,3.4vw,44px); }
+.card p{ margin:0 0 24px; color:var(--muted); font-size:clamp(14px,1.6vw,18px); }
+
+.btn{
+  display:inline-block; padding:14px 22px; border-radius:14px;
+  background:var(--brand); color:#1a1202; font-weight:700; text-decoration:none; line-height:1;
+  border:1px solid rgba(0,0,0,.25);
+  box-shadow:0 8px 20px rgba(245,158,11,.32);
+  transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.btn:hover{ transform:translateY(-1px); box-shadow:0 12px 26px rgba(245,158,11,.4); }
+.btn:active{ transform:translateY(0); background:var(--brand-press); }
+.btn:focus-visible{ outline:3px solid rgba(253,230,138,.85); outline-offset:3px; }

@@ -1,0 +1,67 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B2B Platform — Welcome</title>
+  <link rel="stylesheet" href="{% static 'css/landing.css' %}?v=3">
+  <script defer src="{% static 'js/landing.js' %}?v=3"></script>
+</head>
+<body>
+  <!-- Hidden SVG sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <!-- To-go coffee cup -->
+    <symbol id="icon-cup" viewBox="0 0 64 64">
+      <rect x="10" y="8" width="44" height="8" rx="2"/>
+      <path d="M16 16 L48 16 L44 56 L20 56 Z"/>
+      <rect x="18" y="30" width="28" height="12" rx="4"/>
+    </symbol>
+    <!-- Paper delivery bag -->
+    <symbol id="icon-bag" viewBox="0 0 64 64">
+      <path d="M16 22 H48 L52 56 H12 Z"/>
+      <rect x="16" y="20" width="32" height="4" rx="1"/>
+      <path d="M24 22 C24 16 30 14 32 14 C34 14 40 16 40 22"
+            fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <!-- Takeout box (folded) -->
+    <symbol id="icon-box" viewBox="0 0 64 64">
+      <rect x="14" y="26" width="36" height="22" rx="3"/>
+      <path d="M12 26 H52 L48 18 H16 Z"/>
+    </symbol>
+    <!-- Paper bowl with rim -->
+    <symbol id="icon-bowl" viewBox="0 0 64 64">
+      <rect x="12" y="18" width="40" height="6" rx="3"/>
+      <path d="M12 22 H52 C50 38 42 52 32 52 C22 52 14 38 12 22 Z"/>
+    </symbol>
+    <!-- Paper food tray -->
+    <symbol id="icon-tray" viewBox="0 0 64 64">
+      <path d="M16 28 H48 L44 46 H20 Z"/>
+      <rect x="18" y="26" width="28" height="2"/>
+    </symbol>
+    <!-- Round soup tub with lid -->
+    <symbol id="icon-tub" viewBox="0 0 64 64">
+      <rect x="14" y="20" width="36" height="6" rx="3"/>
+      <rect x="16" y="26" width="32" height="22" rx="4"/>
+    </symbol>
+  </svg>
+
+  <!-- Language switch -->
+  <nav class="lang-switch" aria-label="Language">
+    <button class="lang-btn" data-lang="el" type="button">EL</button>
+    <button class="lang-btn active" data-lang="en" type="button">EN</button>
+  </nav>
+
+  <!-- Background particles (JS populates) -->
+  <div id="floaters" class="floaters" aria-hidden="true"></div>
+
+  <!-- Foreground content -->
+  <main class="hero">
+    <div id="hero-region" class="card" role="region" aria-label="Welcome panel">
+      <h1 id="hero-title">Welcome to your B2B Ordering</h1>
+      <p id="hero-subtitle">Fast, reliable ordering for your business—anytime.</p>
+      <a id="hero-cta" class="btn" href="/login" aria-label="Proceed to B2B login">Proceed to Login</a>
+    </div>
+  </main>
+</body>
+</html>
